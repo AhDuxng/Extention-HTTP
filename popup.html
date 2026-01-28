@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>HTTP Protocol Analyzer</h1>
+            <p class="subtitle">So sánh HTTP/1.1 vs HTTP/2 vs HTTP/3</p>
+        </header>
+
+        <div class="status-bar" id="statusBar">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Sẵn sàng</span>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" id="btnScan">Bắt đầu quét</button>
+            <button class="btn btn-secondary" id="btnReset">Đặt lại</button>
+        </div>
+
+        <div class="results">
+            <h2>Kết quả</h2>
+
+            <div class="protocol-cards">
+                <!-- HTTP/1.1 Card -->
+                <div class="card" id="cardH1">
+                    <div class="card-header h1">HTTP/1.1</div>
+                    <div class="card-body">
+                        <div class="stat">
+                            <span class="stat-label">Requests:</span>
+                            <span class="stat-value" id="h1Count">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">TB:</span>
+                            <span class="stat-value" id="h1Avg">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HTTP/2 Card -->
+                <div class="card" id="cardH2">
+                    <div class="card-header h2">HTTP/2</div>
+                    <div class="card-body">
+                        <div class="stat">
+                            <span class="stat-label">Requests:</span>
+                            <span class="stat-value" id="h2Count">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">TB:</span>
+                            <span class="stat-value" id="h2Avg">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HTTP/3 Card -->
+                <div class="card" id="cardH3">
+                    <div class="card-header h3">HTTP/3</div>
+                    <div class="card-body">
+                        <div class="stat">
+                            <span class="stat-label">Requests:</span>
+                            <span class="stat-value" id="h3Count">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">TB:</span>
+                            <span class="stat-value" id="h3Avg">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary">
+                <div class="summary-row">
+                    <span>Tổng request:</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Nhanh nhất:</span>
+                    <strong id="winner">--</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <h3>Nhật ký</h3>
+            <div class="log-box" id="logBox">
+                <div class="log-item">Mở YouTube và phát video...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
